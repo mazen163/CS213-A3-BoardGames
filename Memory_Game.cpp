@@ -110,5 +110,4 @@ std::optional<bgf::Move<char>> MemoryConsoleUI::get_human_move(const bgf::Player
     }
 
     return bgf::Move<char>(x, y, player.get_symbol());
-    
 }
