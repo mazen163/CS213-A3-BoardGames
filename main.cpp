@@ -7,6 +7,8 @@
 #include "Memory_Game.h"
 #include "Infinity_Game.h"
 #include "Numerical_Game.h"
+#include "SUS_Game.h"
+#include "FourInARow_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -41,6 +43,28 @@ void play_numerical() {
     game.run();
 }
 
+// Run Game #1: SUS
+void play_sus() {
+    auto ui = std::make_shared<SUSConsoleUI>();
+    auto board = std::make_shared<SUSBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+    std::cout << "Final Score -> S: " << board->get_score('S')
+              << " | U: " << board->get_score('U') << "\n";
+}
+
+// Run Game #2: Four-in-a-row
+void play_four_in_a_row() {
+    auto ui = std::make_shared<FourInARowConsoleUI>();
+    auto board = std::make_shared<FourInARowBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -49,6 +73,8 @@ int main() {
                   << "1. Memory Tic-Tac-Toe (Group #13)\n"
                   << "2. Infinity Tic-Tac-Toe (Group #11)\n"
                   << "3. Numerical Tic-Tac-Toe (Group #9)\n"
+                  << "4. SUS (Individual #1)\n"
+                  << "5. Four-in-a-row (Individual #2)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -71,6 +97,12 @@ int main() {
             break;
         case 3:
             play_numerical();
+            break;
+        case 4:
+            play_sus();
+            break;
+        case 5:
+            play_four_in_a_row();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
