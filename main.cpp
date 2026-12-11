@@ -1,11 +1,12 @@
 // File: main.cpp
 // Author: Mazen Mohamed Mostafa Abdel Megeed (ID: 20240450)
 // Section: S33, S34
-// Description: Main console menu for Assignment 3 Part 1 (Memory & Infinity Tic-Tac-Toe).
+// Description: Main console menu for Assignment 3 (Board Games Suite).
 
 #include "BoardGame_Framework.h"
 #include "Memory_Game.h"
 #include "Infinity_Game.h"
+#include "Numerical_Game.h"
 #include <iostream>
 #include <limits>
 #include <memory>
@@ -30,6 +31,16 @@ void play_infinity() {
     game.run();
 }
 
+// Run Game #9: Numerical Tic-Tac-Toe
+void play_numerical() {
+    auto ui = std::make_shared<NumericalConsoleUI>();
+    auto board = std::make_shared<NumericalBoard>();
+    auto players = ui->setup_players();
+
+    bgf::GameEngine<char> game(board, players, ui);
+    game.run();
+}
+
 int main() {
     while (true) {
         std::cout << "\n==============================\n"
@@ -37,6 +48,7 @@ int main() {
                   << "==============================\n"
                   << "1. Memory Tic-Tac-Toe (Group #13)\n"
                   << "2. Infinity Tic-Tac-Toe (Group #11)\n"
+                  << "3. Numerical Tic-Tac-Toe (Group #9)\n"
                   << "0. Exit\n"
                   << "Choose a game: ";
 
@@ -56,6 +68,9 @@ int main() {
             break;
         case 2:
             play_infinity();
+            break;
+        case 3:
+            play_numerical();
             break;
         default:
             std::cout << "Invalid choice. Try again.\n";
